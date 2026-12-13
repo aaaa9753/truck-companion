@@ -928,7 +928,7 @@
   const LANG_KEY = 'truckdash_lang';  // la misma que la app, para que se respete
   const NOMBRES_IDIOMA = {
     en: 'English', es: 'Español', de: 'Deutsch', fr: 'Français',
-    pt: 'Português', pl: 'Polski', tr: 'Türkçe', ru: 'Русский'
+    pt: 'Português', pl: 'Polski', tr: 'Türkçe', ru: 'Русский', 'zh-TW': '繁體中文'
   };
 
   function detectarIdioma() {

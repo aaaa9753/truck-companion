@@ -10,8 +10,8 @@ const VTC = fs.readFileSync(path.join(__dirname, 'vtc.js'), 'utf8');
 
 const huecos = (s) => (s.match(/\{\w+\}/g) || []).sort().join(' ');
 
-test('los ocho idiomas tienen las mismas claves y los mismos huecos', () => {
-  assert.deepStrictEqual(Object.keys(TEXTOS), ['en', 'es', 'de', 'fr', 'pt', 'pl', 'tr', 'ru']);
+test('los nueve idiomas tienen las mismas claves y los mismos huecos', () => {
+  assert.deepStrictEqual(Object.keys(TEXTOS), ['en', 'es', 'de', 'fr', 'pt', 'pl', 'tr', 'ru', 'zh-TW']);
   const claves = Object.keys(TEXTOS.en);
   for (const [idioma, d] of Object.entries(TEXTOS)) {
     assert.deepStrictEqual(Object.keys(d).sort(), claves.slice().sort(), idioma);
@@ -50,7 +50,7 @@ test('las que se arman con lo que manda la API estan todas', () => {
 });
 
 // Los motivos que devuelve la API (truckdash-loginapp: VtcError). Uno nuevo alla
-// va aca y en los ocho idiomas, o la pagina dice solo "no funciono".
+// va aca y en los nueve idiomas, o la pagina dice solo "no funciono".
 const ERRORES = [
   'demasiados_pedidos', 'falta_username', 'no_autenticado', 'viaje_no_encontrado', 'vtc_accept_public',
   'vtc_already_applied', 'vtc_already_member', 'vtc_answer_missing', 'vtc_application_closed',

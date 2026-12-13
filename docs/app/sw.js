@@ -1,4 +1,4 @@
-const CACHE_NAME = 'truckdash-v376';
+const CACHE_NAME = 'truckdash-v377';
 const APP_SHELL = [
   './',
   './index.html',
@@ -9,7 +9,7 @@ const APP_SHELL = [
   './livemap.js?v=20261211a',
   './variants.js?v=20261211a',
   './pure.js?v=20261211a',
-  './i18n.js?v=20261211a',
+  './i18n.js?v=20261213a',
   './i18n_en_es.js?v=20261211a',
   '../dash/dash.js?v=20261211a',
   '../dash/dash.css?v=20261211a',

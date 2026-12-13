@@ -1,4 +1,4 @@
-// Ingles y espanol de la app y del panel (docs/dash/). Los otros seis
+// Ingles y espanol de la app y del panel (docs/dash/). Los otros siete
 // idiomas viven en i18n.js y se mezclan aca abajo; cualquier clave que falte
 // en uno de ellos cae al ingles, que es la referencia.
 //
@@ -1304,7 +1304,7 @@ const TRANSLATIONS = {
     mapLoadingTiles: 'Cargando mapa: tiles…',
   },
 };
-// Idiomas extra (de/fr/pt/pl/tr/ru) viven en i18n.js - cualquier clave que
+// Idiomas extra (de/fr/pt/pl/tr/ru/zh-TW) viven en i18n.js - cualquier clave que
 // falte en un idioma cae al ingles (ver t()).
 if (typeof TRANSLATIONS_EXTRA !== 'undefined') Object.assign(TRANSLATIONS, TRANSLATIONS_EXTRA);
 

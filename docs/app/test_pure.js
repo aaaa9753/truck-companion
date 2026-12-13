@@ -4846,13 +4846,13 @@ test('navHudHeadingRoad: la ruta y los puntos cardinales para el overlay del jue
   assert.equal(navHudHeadingRoad('I-80', 'N,E,S,W').headingNames, null);
   assert.equal(navHudHeadingRoad('I-80', 'N,NE,E,SE,S,SW,W,Noroeste').headingNames, null);
   assert.equal(navHudHeadingRoad('I-80', undefined).headingNames, null);
-  // Los 8 idiomas de la app traen los 8 puntos
+  // Los 9 idiomas de la app traen los 8 puntos
   const fs = require('fs');
   const vm = require('vm');
   const ctx = vm.createContext({});
   for (const f of ['i18n_en_es.js', 'i18n.js']) vm.runInContext(fs.readFileSync(require('path').join(__dirname, f), 'utf8'), ctx);
   const textos = vm.runInContext('({ ...TRANSLATIONS, ...TRANSLATIONS_EXTRA })', ctx);
-  assert.deepEqual(Object.keys(textos).sort(), ['de', 'en', 'es', 'fr', 'pl', 'pt', 'ru', 'tr']);
+  assert.deepEqual(Object.keys(textos).sort(), ['de', 'en', 'es', 'fr', 'pl', 'pt', 'ru', 'tr', 'zh-TW']);
   for (const [lang, t] of Object.entries(textos)) {
     assert.ok(navHudHeadingRoad('', t.overlayCompassPoints).headingNames, lang);
   }
@@ -7898,14 +7898,14 @@ test('createVtcJobNotice: un bus cambia de destino en cada parada y sigue siendo
   assert.equal(vtcJobKey({ game: 'ets2', onJob: false }), null);
 });
 
-test('los textos de la empresa virtual estan en los ocho idiomas', () => {
+test('los textos de la empresa virtual estan en los nueve idiomas', () => {
   const fs = require('fs');
   const vm = require('vm');
   const ctx = vm.createContext({});
   for (const f of ['i18n_en_es.js', 'i18n.js']) vm.runInContext(fs.readFileSync(require('path').join(__dirname, f), 'utf8'), ctx);
   const textos = vm.runInContext('({ ...TRANSLATIONS, ...TRANSLATIONS_EXTRA })', ctx);
   const conVtc = ['vtcChipTitle', 'vtcChipTitlePersonal', 'vtcModeNow', 'vtcModeNowPersonal', 'vtcJobPersonal'];
-  assert.equal(Object.keys(textos).length, 8);
+  assert.equal(Object.keys(textos).length, 9);
   for (const [lang, d] of Object.entries(textos)) {
     for (const clave of [...conVtc, 'vtcPersonal', 'vtcJobCount', 'vtcModeFailed']) assert.ok(d[clave], `${lang}: ${clave}`);
     for (const clave of conVtc) assert.ok(d[clave].includes('{vtc}'), `${lang}: ${clave}`);
